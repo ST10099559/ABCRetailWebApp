@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">ABC Retail Azure Integration</h1>
+    <p>Demonstration of Blob, Queue, Table, and File usage in Azure.</p>
+
+    <hr />
+    <h3>Upload Product Image (Blob)</h3>
+    <form method="post" enctype="multipart/form-data" asp-action="UploadImage">
+        <input type="file" name="file" class="form-control" />
+        <br />
+        <button type="submit" class="btn btn-primary">Upload Image</button>
+    </form>
+
+    <hr />
+    <h3>Store Sample Product (Table)</h3>
+    <a class="btn btn-success" href="/Home/AddSampleProduct">Add Sample Product</a>
+
+    <hr />
+    <h3>Send & Read Queue Messages</h3>
+    <a class="btn btn-warning" href="/Home/ReadQueueMessages">Read Queue</a>
+
+    <hr />
+    <h3>Upload and Download Logs (Azure Files)</h3>
+    <a class="btn btn-info" href="/Home/UploadLog">Upload Log File</a>
+    <a class="btn btn-secondary" href="/Home/DownloadLog">Download Log File</a>
+
+    <a href="/Home/InitializeTables">Initialize Azure Tables</a><br />
+    <a href="/Home/LogToAzureFiles">Upload Log File</a>
+    <a asp-controller="Home" asp-action="InitializeTables">Initialize Azure Tables</a><br />
+    <a asp-controller="Home" asp-action="SendQueueMessage">Send Queue Message</a><br />
+    <a asp-controller="Home" asp-action="LogToAzureFiles">Upload Log File</a>
+
+</div>
